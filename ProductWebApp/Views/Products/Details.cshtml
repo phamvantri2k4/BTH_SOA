@@ -1,0 +1,22 @@
+﻿@model QuanLySanPham.MVC.Models.Product
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title text-primary">@Model.Name</h4>
+        <p><strong>Mã sản phẩm:</strong> @Model.Id</p>
+        <p><strong>Tên sản phẩm:</strong> @Model.Name</p>
+        <p><strong>Giá:</strong> @Model.Price.ToString("N0")</p>
+        <p><strong>Số lượng:</strong> @Model.Quantity</p>
+        <p><strong>Mô tả:</strong> @Model.Description</p>
+        <p><strong>Ngày tạo:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Cập nhật:</strong> @Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+</div>
+
+<a href="/Products" class="btn btn-secondary mt-3">⬅ Quay lại danh sách</a>

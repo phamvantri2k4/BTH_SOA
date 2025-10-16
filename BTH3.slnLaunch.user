@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "QuanLySanPham\\ProductService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ProductWebApp\\ProductWebApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

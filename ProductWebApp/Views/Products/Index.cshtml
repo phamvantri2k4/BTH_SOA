@@ -1,0 +1,36 @@
+﻿@model IEnumerable<QuanLySanPham.MVC.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<a href="/Products/Create" class="btn btn-success mb-2">+ Thêm sản phẩm</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Mô tả</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Price</td>
+                <td>@p.Quantity</td>
+                <td>@p.Description</td>
+                <td>
+                    <a href="/Products/Details/@p.Id" class="btn btn-info btn-sm">Xem</a>
+                    <a href="/Products/Edit/@p.Id" class="btn btn-warning btn-sm">Sửa</a>
+                    <a href="/Products/Delete/@p.Id" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
