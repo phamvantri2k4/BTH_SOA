@@ -16,7 +16,6 @@ namespace ProductService.Controllers
             _context = context;
         }
 
-        // GET /products → Lấy danh sách tất cả sản phẩm
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
         {

@@ -1,0 +1,22 @@
+[
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetOrders",
+    "RelativePath": "api/Consumer/orders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetProducts",
+    "RelativePath": "api/Consumer/products",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

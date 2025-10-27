@@ -145,3 +145,5 @@ D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\obj\Debug\net8.0\refint\Pro
 D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\obj\Debug\net8.0\ProductService.pdb
 D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\obj\Debug\net8.0\ProductService.genruntimeconfig.cache
 D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\obj\Debug\net8.0\ref\ProductService.dll
+D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\Ky 1 Nam 4\SOA_Project\BTH_SOA\BTH3\QuanLySanPham\obj\Debug\net8.0\ProductService.sourcelink.json

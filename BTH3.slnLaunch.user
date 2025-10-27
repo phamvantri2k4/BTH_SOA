@@ -9,6 +9,18 @@
       {
         "Path": "ProductWebApp\\ProductWebApp.csproj",
         "Action": "Start"
+      },
+      {
+        "Path": "ServiceRegistry\\ServiceRegistry.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "OrderService\\OrderService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ServiceConsumer\\ServiceConsumer.csproj",
+        "Action": "Start"
       }
     ]
   }

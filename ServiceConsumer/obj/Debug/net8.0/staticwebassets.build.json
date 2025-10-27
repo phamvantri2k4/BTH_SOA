@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "QvyTpIWAkaSp73wIHAODmon0vZ+s9X41yhIeJeYYWOo=",
+  "Source": "ServiceConsumer",
+  "BasePath": "_content/ServiceConsumer",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

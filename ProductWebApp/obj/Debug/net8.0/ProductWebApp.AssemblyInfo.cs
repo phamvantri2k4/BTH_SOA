@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProductWebApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6517578a5e110913b02e7e12f00a61377b140dec")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProductWebApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProductWebApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

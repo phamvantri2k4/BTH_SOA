@@ -1,0 +1,39 @@
+﻿@model ProductWebApp.Models.Order
+
+<h2>Chi tiết đơn hàng</h2>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>ID</th>
+        <td>@Model.Id</td>
+    </tr>
+    <tr>
+        <th>Khách hàng</th>
+        <td>@Model.CustomerName</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.CustomerEmail</td>
+    </tr>
+    <tr>
+        <th>Tổng tiền</th>
+        <td>@Model.Amount.ToString("N0") ₫</td>
+    </tr>
+    <tr>
+        <th>Trạng thái</th>
+        <td>@Model.Status</td>
+    </tr>
+    <tr>
+        <th>Ngày tạo</th>
+        <td>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+    </tr>   
+    <tr>
+        <th>Ngày cập nhật</th>
+        <td>@Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+    </tr>
+</table>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Sửa đơn hàng</a>
+</div>
