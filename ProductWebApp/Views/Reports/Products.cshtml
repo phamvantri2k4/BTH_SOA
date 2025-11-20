@@ -1,0 +1,37 @@
+@model IEnumerable<ProductWebApp.Models.ProductReport>
+@{
+    ViewData["Title"] = "Báo cáo theo sản phẩm";
+}
+
+<h2 class="mt-3">Thống kê sản phẩm</h2>
+
+<table class="table table-striped mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên sản phẩm</th>
+            <th>Tồn kho</th>
+            <th>Đã bán</th>
+            <th>Doanh thu</th>
+            <th>Chi phí</th>
+            <th>Lợi nhuận</th>
+            <th>Cập nhật</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model ?? Enumerable.Empty<ProductWebApp.Models.ProductReport>())
+        {
+            <tr>
+                <td>@item.ProductId</td>
+                <td>@item.ProductName</td>
+                <td>@item.CurrentStock</td>
+                <td>@item.UnitsSold</td>
+                <td>@item.Revenue.ToString("N0") đ</td>
+                <td>@item.Cost.ToString("N0") đ</td>
+                <td class="@(item.Profit >= 0 ? "text-success" : "text-danger")">@item.Profit.ToString("N0") đ</td>
+                <td>@item.LastUpdated.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

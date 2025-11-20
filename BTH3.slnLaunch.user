@@ -21,6 +21,10 @@
       {
         "Path": "ServiceConsumer\\ServiceConsumer.csproj",
         "Action": "Start"
+      },
+      {
+        "Path": "ReportingService\\ReportingService.csproj",
+        "Action": "Start"
       }
     ]
   }

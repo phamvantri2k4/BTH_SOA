@@ -15,12 +15,12 @@ app.MapControllers();
 
 app.Lifetime.ApplicationStarted.Register(async () =>
 {
-    var registryUrl = "https://localhost:7032/api/registry/register"; // ServiceRegistry
+    var registryUrl = "https://localhost:7032/api/registry/register"; 
     var serviceName = "ProductService";
     var currentUrl = app.Urls.FirstOrDefault() ?? "https://localhost:7063";
 
     using var client = new HttpClient();
-    await client.PostAsJsonAsync(registryUrl, new { Name = serviceName, Url = $"{currentUrl}/api" });
+    await client.PostAsJsonAsync(registryUrl, new { Name = serviceName, Url = currentUrl });
 
     Console.WriteLine($"✅ {serviceName} registered to {registryUrl}");
 });

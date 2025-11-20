@@ -12,9 +12,7 @@ var app = builder.Build();
 
 app.UseStaticFiles();
 app.UseRouting();
-
 app.MapDefaultControllerRoute();
-
 app.Run();
 
 // Lớp cấu hình

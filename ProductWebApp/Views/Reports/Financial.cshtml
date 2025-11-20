@@ -1,0 +1,51 @@
+@model ProductWebApp.Models.FinancialSummary
+@{
+    ViewData["Title"] = "Báo cáo tài chính";
+}
+
+<h2 class="mt-3">Báo cáo tài chính tổng hợp</h2>
+
+@if (Model == null)
+{
+    <div class="alert alert-warning mt-4">Không có dữ liệu báo cáo.</div>
+}
+else
+{
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Doanh thu sản phẩm</h5>
+                    <p class="display-6 text-primary">@Model.ProductRevenue.ToString("N0") đ</p>
+                    <p class="mb-0 text-muted">Tồn kho: @Model.TotalStock sản phẩm</p>
+                    <p class="mb-0 text-muted">Đã bán: @Model.TotalUnitsSold sản phẩm</p>
+                    <p class="mb-0 text-muted">Giá trị tồn kho: @Model.TotalInventoryValue.ToString("N0") đ</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Doanh thu đơn hàng</h5>
+                    <p class="display-6 text-success">@Model.OrderRevenue.ToString("N0") đ</p>
+                    <p class="mb-0 text-muted">Tổng đơn: @Model.TotalOrders</p>
+                    <p class="mb-0 text-muted text-success">Hoàn tất: @Model.CompletedOrders</p>
+                    <p class="mb-0 text-muted text-warning">Đang xử lý: @Model.PendingOrders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Lợi nhuận</h5>
+                    <p class="display-6 @(Model.TotalProfit >= 0 ? "text-success" : "text-danger")">
+                        @Model.TotalProfit.ToString("N0") đ
+                    </p>
+                    <p class="mb-0 text-muted">Từ sản phẩm: @Model.ProductProfit.ToString("N0") đ</p>
+                    <p class="mb-0 text-muted">Từ đơn hàng: @Model.OrderProfit.ToString("N0") đ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

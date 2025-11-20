@@ -12,7 +12,7 @@ namespace ProductWebApp.Helpers
 
         public static async Task<string?> FindUrl(string serviceName, int retries = 5, int delayMs = 500)
         {
-            var registryUrl = "http://localhost:5155/api/registry/all";
+            var registryUrl = "https://localhost:7032/api/registry/all";
 
             for (int i = 0; i < retries; i++)
             {

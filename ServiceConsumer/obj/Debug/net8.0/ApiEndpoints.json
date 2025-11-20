@@ -18,5 +18,35 @@
     "Order": 0,
     "Parameters": [],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetFinancialReports",
+    "RelativePath": "api/Consumer/reports/financials",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetOrderReports",
+    "RelativePath": "api/Consumer/reports/orders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetProductReports",
+    "RelativePath": "api/Consumer/reports/products",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]
