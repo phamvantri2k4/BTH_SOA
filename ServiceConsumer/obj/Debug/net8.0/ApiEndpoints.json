@@ -48,5 +48,15 @@
     "Order": 0,
     "Parameters": [],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiceConsumer.Controllers.ConsumerController",
+    "Method": "GetAllServices",
+    "RelativePath": "api/Consumer/services",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

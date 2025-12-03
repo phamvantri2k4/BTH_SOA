@@ -57,6 +57,16 @@
   },
   {
     "ContainingType": "ReportingService.Controllers.ReportsController",
+    "Method": "GetLiveOrders",
+    "RelativePath": "api/Reports/orders/live",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ReportingService.Controllers.ReportsController",
     "Method": "GetOrderSummary",
     "RelativePath": "api/Reports/orders/summary",
     "HttpMethod": "GET",
@@ -113,9 +123,49 @@
   },
   {
     "ContainingType": "ReportingService.Controllers.ReportsController",
+    "Method": "GetLiveProducts",
+    "RelativePath": "api/Reports/products/live",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ReportingService.Controllers.ReportsController",
     "Method": "GetProductSummary",
     "RelativePath": "api/Reports/products/summary",
     "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ReportingService.Controllers.ReportsController",
+    "Method": "SyncAllData",
+    "RelativePath": "api/Reports/sync/all",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ReportingService.Controllers.ReportsController",
+    "Method": "SyncOrdersFromOrderService",
+    "RelativePath": "api/Reports/sync/orders",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ReportingService.Controllers.ReportsController",
+    "Method": "SyncProductsFromProductService",
+    "RelativePath": "api/Reports/sync/products",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [],

@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using ReportingService.Data;
-using ReportingService.Seed;
 using System.Net.Http.Json;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,10 +10,9 @@ builder.Services.AddDbContext<ReportingContext>(options =>
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
-
-await DataSeeder.SeedAsync(app.Services);
 
 if (app.Environment.IsDevelopment())
 {

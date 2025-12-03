@@ -10,9 +10,10 @@ namespace ProductWebApp.Helpers
     {
         private static readonly HttpClient client = new();
 
-        public static async Task<string?> FindUrl(string serviceName, int retries = 5, int delayMs = 500)
+        public static async Task<string?> FindUrl(string serviceName, string? registryBaseUrl = null, int retries = 5, int delayMs = 500)
         {
-            var registryUrl = "https://localhost:7032/api/registry/all";
+            var registryUrl = registryBaseUrl ?? "https://localhost:7032";
+            registryUrl = $"{registryUrl.TrimEnd('/')}/api/registry/all";
 
             for (int i = 0; i < retries; i++)
             {

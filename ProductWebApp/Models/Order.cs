@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace ProductWebApp.Models
 {
@@ -11,5 +12,6 @@ namespace ProductWebApp.Models
         public string Status { get; set; } = "Pending"; // Mặc định trạng thái
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
+        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }

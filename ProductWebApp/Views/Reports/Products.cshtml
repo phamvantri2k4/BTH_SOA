@@ -5,6 +5,44 @@
 
 <h2 class="mt-3">Thống kê sản phẩm</h2>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3">
+    <form asp-controller="Reports" asp-action="Sync" method="post" style="display:inline">
+        <button type="submit" class="btn btn-primary btn-sm">
+            🔄 Đồng bộ dữ liệu từ ProductService & OrderService
+        </button>
+    </form>
+    <small class="text-muted ms-2">Nhấn để cập nhật báo cáo với dữ liệu mới nhất</small>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info mt-4">
+        <strong>Chưa có dữ liệu báo cáo.</strong> Vui lòng nhấn nút "Đồng bộ dữ liệu" để tải dữ liệu từ các dịch vụ.
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <strong>ℹ️ Lưu ý:</strong> Báo cáo này được tính toán dựa trên các đơn hàng đã <strong>hoàn tất</strong> từ OrderService và thông tin sản phẩm từ ProductService.
+    </div>
+}
+
 <table class="table table-striped mt-4">
     <thead class="table-dark">
         <tr>

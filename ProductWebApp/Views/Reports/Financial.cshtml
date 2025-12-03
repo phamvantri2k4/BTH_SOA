@@ -5,47 +5,91 @@
 
 <h2 class="mt-3">Báo cáo tài chính tổng hợp</h2>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3">
+    <form asp-action="Sync" method="post" style="display:inline">
+        <button type="submit" class="btn btn-primary">
+            🔄 Đồng bộ dữ liệu từ OrderService & ProductService
+        </button>
+    </form>
+    <small class="text-muted ms-2">Nhấn để cập nhật báo cáo với dữ liệu mới nhất</small>
+</div>
+
 @if (Model == null)
 {
-    <div class="alert alert-warning mt-4">Không có dữ liệu báo cáo.</div>
+    <div class="alert alert-warning mt-4">
+        <strong>Chưa có dữ liệu báo cáo.</strong> Vui lòng nhấn nút "Đồng bộ dữ liệu" để tải dữ liệu từ các dịch vụ.
+    </div>
 }
 else
 {
     <div class="row mt-4">
         <div class="col-md-4">
-            <div class="card mb-3 shadow-sm">
+            <div class="card mb-3 shadow-sm border-primary">
                 <div class="card-body">
-                    <h5 class="card-title">Doanh thu sản phẩm</h5>
-                    <p class="display-6 text-primary">@Model.ProductRevenue.ToString("N0") đ</p>
-                    <p class="mb-0 text-muted">Tồn kho: @Model.TotalStock sản phẩm</p>
-                    <p class="mb-0 text-muted">Đã bán: @Model.TotalUnitsSold sản phẩm</p>
-                    <p class="mb-0 text-muted">Giá trị tồn kho: @Model.TotalInventoryValue.ToString("N0") đ</p>
+                    <h5 class="card-title text-primary">💰 Doanh thu đơn hàng</h5>
+                    <p class="display-6 text-primary fw-bold">@Model.OrderRevenue.ToString("N0") ₫</p>
+                    <hr>
+                    <p class="mb-1"><small class="text-muted">Tổng đơn hàng:</small> <strong>@Model.TotalOrders</strong></p>
+                    <p class="mb-1 text-success"><small>✅ Hoàn tất:</small> <strong>@Model.CompletedOrders</strong></p>
+                    <p class="mb-1 text-warning"><small>⏳ Đang xử lý:</small> <strong>@Model.ProcessingOrders</strong></p>
+                    <p class="mb-1 text-secondary"><small>📋 Chờ xử lý:</small> <strong>@Model.PendingOrders</strong></p>
+                    <p class="mb-0 text-danger"><small>❌ Đã hủy:</small> <strong>@Model.CancelledOrders</strong></p>
+                    @if (Model.AverageOrderValue > 0)
+                    {
+                        <hr>
+                        <p class="mb-0"><small class="text-muted">Giá trị đơn hàng trung bình:</small> <strong>@Model.AverageOrderValue.ToString("N0") ₫</strong></p>
+                    }
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card mb-3 shadow-sm">
+            <div class="card mb-3 shadow-sm border-success">
                 <div class="card-body">
-                    <h5 class="card-title">Doanh thu đơn hàng</h5>
-                    <p class="display-6 text-success">@Model.OrderRevenue.ToString("N0") đ</p>
-                    <p class="mb-0 text-muted">Tổng đơn: @Model.TotalOrders</p>
-                    <p class="mb-0 text-muted text-success">Hoàn tất: @Model.CompletedOrders</p>
-                    <p class="mb-0 text-muted text-warning">Đang xử lý: @Model.PendingOrders</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card mb-3 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">Lợi nhuận</h5>
-                    <p class="display-6 @(Model.TotalProfit >= 0 ? "text-success" : "text-danger")">
-                        @Model.TotalProfit.ToString("N0") đ
+                    <h5 class="card-title text-success">💵 Lợi nhuận</h5>
+                    <p class="display-6 @(Model.TotalProfit >= 0 ? "text-success" : "text-danger") fw-bold">
+                        @Model.TotalProfit.ToString("N0") ₫
                     </p>
-                    <p class="mb-0 text-muted">Từ sản phẩm: @Model.ProductProfit.ToString("N0") đ</p>
-                    <p class="mb-0 text-muted">Từ đơn hàng: @Model.OrderProfit.ToString("N0") đ</p>
+                    <hr>
+                    <p class="mb-1"><small class="text-muted">Doanh thu:</small> <strong>@Model.OrderRevenue.ToString("N0") ₫</strong></p>
+                    <p class="mb-1"><small class="text-muted">Chi phí:</small> <strong>@Model.OrderCost.ToString("N0") ₫</strong></p>
+                    <p class="mb-0"><small class="text-muted">Lợi nhuận từ đơn hàng:</small> <strong class="text-success">@Model.OrderProfit.ToString("N0") ₫</strong></p>
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm border-info">
+                <div class="card-body">
+                    <h5 class="card-title text-info">📦 Thống kê sản phẩm</h5>
+                    <p class="display-6 text-info fw-bold">@Model.TotalProducts</p>
+                    <p class="mb-0 text-muted">Tổng sản phẩm</p>
+                    <hr>
+                    <p class="mb-1"><small class="text-muted">Tồn kho:</small> <strong>@Model.TotalStock</strong> sản phẩm</p>
+                    <p class="mb-1"><small class="text-muted">Đã bán:</small> <strong>@Model.TotalUnitsSold</strong> sản phẩm</p>
+                    <p class="mb-0"><small class="text-muted">Giá trị tồn kho:</small> <strong>@Model.TotalInventoryValue.ToString("N0") ₫</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong>ℹ️ Lưu ý:</strong> Báo cáo này được tính toán dựa trên các đơn hàng đã <strong>hoàn tất</strong> từ OrderService. 
+        Doanh thu chỉ tính từ đơn hàng có trạng thái "Completed".
     </div>
 }
 

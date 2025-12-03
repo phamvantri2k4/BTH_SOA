@@ -2,38 +2,125 @@
 
 <h2>Chi tiết đơn hàng</h2>
 
-<table class="table table-bordered table-striped">
-    <tr>
-        <th>ID</th>
-        <td>@Model.Id</td>
-    </tr>
-    <tr>
-        <th>Khách hàng</th>
-        <td>@Model.CustomerName</td>
-    </tr>
-    <tr>
-        <th>Email</th>
-        <td>@Model.CustomerEmail</td>
-    </tr>
-    <tr>
-        <th>Tổng tiền</th>
-        <td>@Model.Amount.ToString("N0") ₫</td>
-    </tr>
-    <tr>
-        <th>Trạng thái</th>
-        <td>@Model.Status</td>
-    </tr>
-    <tr>
-        <th>Ngày tạo</th>
-        <td>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
-    </tr>   
-    <tr>
-        <th>Ngày cập nhật</th>
-        <td>@Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</td>
-    </tr>
-</table>
+<div class="row">
+    <div class="col-md-6">
+        <h4>Thông tin đơn hàng</h4>
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>ID</th>
+                <td>@Model.Id</td>
+            </tr>
+            <tr>
+                <th>Khách hàng</th>
+                <td>@Model.CustomerName</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@Model.CustomerEmail</td>
+            </tr>
+            <tr>
+                <th>Tổng tiền</th>
+                <td><strong>@Model.Amount.ToString("N0") ₫</strong></td>
+            </tr>
+            <tr>
+                <th>Trạng thái</th>
+                <td>
+                    @if (Model.Status == "Completed")
+                    {
+                        <span class="badge bg-success">@Model.Status</span>
+                    }
+                    else if (Model.Status == "Cancelled")
+                    {
+                        <span class="badge bg-danger">@Model.Status</span>
+                    }
+                    else if (Model.Status == "Processing")
+                    {
+                        <span class="badge bg-warning">@Model.Status</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@Model.Status</span>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Ngày tạo</th>
+                <td>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>   
+            <tr>
+                <th>Ngày cập nhật</th>
+                <td>@Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="col-md-6">
+        <h4>Danh sách sản phẩm</h4>
+        @if (Model.OrderItems != null && Model.OrderItems.Count > 0)
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.UnitPrice.ToString("N0") ₫</td>
+                            <td>@item.TotalPrice.ToString("N0") ₫</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="text-end">Tổng cộng:</th>
+                        <th>@Model.Amount.ToString("N0") ₫</th>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">Chưa có sản phẩm nào trong đơn hàng này.</p>
+        }
+    </div>
+</div>
 
 <div class="mt-3">
     <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Sửa đơn hàng</a>
+    @if (Model.Status != "Completed" && Model.Status != "Cancelled")
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Sửa đơn hàng</a>
+        <form asp-action="Complete" asp-route-id="@Model.Id" method="post" style="display:inline"
+              onsubmit="return confirm('Bạn có chắc muốn hoàn tất đơn hàng này?');">
+            <button class="btn btn-success">✅ Hoàn tất đơn hàng</button>
+        </form>
+        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" style="display:inline"
+              onsubmit="return confirm('Bạn có chắc muốn hủy đơn hàng này?');">
+            <button class="btn btn-warning">❌ Hủy đơn hàng</button>
+        </form>
+    }
 </div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}

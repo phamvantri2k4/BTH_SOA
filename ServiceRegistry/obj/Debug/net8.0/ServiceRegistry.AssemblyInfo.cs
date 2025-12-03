@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ServiceRegistry")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9edd21790703f73b32d03049d02a575640e2d9e4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4409d8eb3368b3dbf83cba55fc14149ffaec593d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ServiceRegistry")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ServiceRegistry")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

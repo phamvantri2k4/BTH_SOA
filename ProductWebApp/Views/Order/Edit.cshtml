@@ -1,29 +1,223 @@
 ﻿@model ProductWebApp.Models.Order
+@using QuanLySanPham.MVC.Models
 
 <h2>@(Model.Id == 0 ? "Tạo đơn hàng" : "Cập nhật đơn hàng")</h2>
 
-<form asp-action="Save" method="post">
+<form asp-action="Save" method="post" id="orderForm">
     <input type="hidden" asp-for="Id" />
-    <div class="form-group">
-        <label>Tên khách hàng</label>
-        <input asp-for="CustomerName" class="form-control" required />
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Thông tin khách hàng</h4>
+            <div class="form-group mb-3">
+                <label asp-for="CustomerName">Tên khách hàng</label>
+                <input asp-for="CustomerName" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="CustomerEmail">Email</label>
+                <input asp-for="CustomerEmail" type="email" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Status">Trạng thái</label>
+                <select asp-for="Status" class="form-control">
+                    <option>Pending</option>
+                    <option>Processing</option>
+                    <option>Completed</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <h4>Chọn sản phẩm</h4>
+            <div class="form-group mb-3">
+                <label>Sản phẩm</label>
+                <select id="productSelect" class="form-control">
+                    <option value="">-- Chọn sản phẩm --</option>
+                    @foreach (var product in ViewBag.Products as List<Product> ?? new List<Product>())
+                    {
+                        <option value="@product.Id" data-name="@product.Name" data-price="@product.Price" data-quantity="@product.Quantity">
+                            @product.Name - @product.Price.ToString("N0") ₫ (Còn: @product.Quantity)
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label>Số lượng</label>
+                <input type="number" id="itemQuantity" class="form-control" min="1" value="1" />
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addProduct()">Thêm sản phẩm</button>
+        </div>
     </div>
-    <div class="form-group">
-        <label>Email</label>
-        <input asp-for="CustomerEmail" class="form-control" required />
+
+    <div class="mt-4">
+        <h4>Danh sách sản phẩm đã chọn</h4>
+        <table class="table table-bordered" id="orderItemsTable">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.OrderItems != null && Model.OrderItems.Count > 0)
+                {
+                    @for (int i = 0; i < Model.OrderItems.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input type="hidden" asp-for="OrderItems[i].ProductId" />
+                                <input type="hidden" asp-for="OrderItems[i].ProductName" />
+                                <span>@Model.OrderItems[i].ProductName</span>
+                            </td>
+                            <td>
+                                <input type="number" asp-for="OrderItems[i].Quantity" class="form-control item-quantity" min="1" onchange="updateItemTotal(this)" />
+                            </td>
+                            <td>
+                                <input type="number" asp-for="OrderItems[i].UnitPrice" class="form-control item-price" step="0.01" onchange="updateItemTotal(this)" />
+                            </td>
+                            <td>
+                                <input type="hidden" asp-for="OrderItems[i].TotalPrice" class="item-total" />
+                                <span class="item-total-display">@Model.OrderItems[i].TotalPrice.ToString("N0")</span> ₫
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="removeItem(this)">Xóa</button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Tổng tiền:</th>
+                    <th>
+                        <input type="hidden" asp-for="Amount" id="totalAmount" />
+                        <span id="totalAmountDisplay">@Model.Amount.ToString("N0")</span> ₫
+                    </th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
     </div>
-    <div class="form-group">
-        <label>Tổng tiền</label>
-        <input asp-for="Amount" type="number" class="form-control" required />
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Lưu đơn hàng</button>
+        <a href="/Order" class="btn btn-secondary">Quay lại</a>
     </div>
-    <div class="form-group">
-        <label>Trạng thái</label>
-        <select asp-for="Status" class="form-control">
-            <option>Pending</option>
-            <option>Processing</option>
-            <option>Completed</option>
-        </select>
-    </div>
-    <button type="submit" class="btn btn-success mt-3">Lưu</button>
-    <a href="/Order" class="btn btn-secondary mt-3">Quay lại</a>
 </form>
+
+<script>
+    let itemIndex = @(Model.OrderItems?.Count ?? 0);
+
+    function addProduct() {
+        const productSelect = document.getElementById('productSelect');
+        const quantityInput = document.getElementById('itemQuantity');
+        
+        if (!productSelect.value) {
+            alert('Vui lòng chọn sản phẩm!');
+            return;
+        }
+
+        const selectedOption = productSelect.options[productSelect.selectedIndex];
+        const productId = selectedOption.value;
+        const productName = selectedOption.getAttribute('data-name');
+        const productPrice = parseFloat(selectedOption.getAttribute('data-price'));
+        const availableQuantity = parseInt(selectedOption.getAttribute('data-quantity'));
+        const quantity = parseInt(quantityInput.value) || 1;
+
+        if (quantity > availableQuantity) {
+            alert(`Số lượng vượt quá tồn kho (Còn: ${availableQuantity})!`);
+            return;
+        }
+
+        if (quantity <= 0) {
+            alert('Số lượng phải lớn hơn 0!');
+            return;
+        }
+
+        const totalPrice = productPrice * quantity;
+        const tbody = document.querySelector('#orderItemsTable tbody');
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>
+                <input type="hidden" name="OrderItems[${itemIndex}].ProductId" value="${productId}" />
+                <input type="hidden" name="OrderItems[${itemIndex}].ProductName" value="${productName}" />
+                <span>${productName}</span>
+            </td>
+            <td>
+                <input type="number" name="OrderItems[${itemIndex}].Quantity" class="form-control item-quantity" value="${quantity}" min="1" onchange="updateItemTotal(this)" />
+            </td>
+            <td>
+                <input type="number" name="OrderItems[${itemIndex}].UnitPrice" class="form-control item-price" value="${productPrice}" step="0.01" onchange="updateItemTotal(this)" />
+            </td>
+            <td>
+                <input type="hidden" name="OrderItems[${itemIndex}].TotalPrice" class="item-total" value="${totalPrice}" />
+                <span class="item-total-display">${totalPrice.toLocaleString('vi-VN')}</span> ₫
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeItem(this)">Xóa</button>
+            </td>
+        `;
+        
+        tbody.appendChild(row);
+        itemIndex++;
+        
+        // Reset form
+        productSelect.value = '';
+        quantityInput.value = 1;
+        
+        updateTotal();
+    }
+
+    function updateItemTotal(input) {
+        const row = input.closest('tr');
+        const quantity = parseFloat(row.querySelector('.item-quantity').value) || 0;
+        const price = parseFloat(row.querySelector('.item-price').value) || 0;
+        const total = quantity * price;
+        
+        row.querySelector('.item-total').value = total;
+        row.querySelector('.item-total-display').textContent = total.toLocaleString('vi-VN');
+        
+        updateTotal();
+    }
+
+    function removeItem(button) {
+        const row = button.closest('tr');
+        row.remove();
+        updateTotal();
+        reindexItems();
+    }
+
+    function reindexItems() {
+        const rows = document.querySelectorAll('#orderItemsTable tbody tr');
+        itemIndex = 0;
+        rows.forEach(row => {
+            row.querySelectorAll('input[name*="OrderItems"]').forEach(input => {
+                const name = input.name;
+                input.name = name.replace(/OrderItems\[\d+\]/, `OrderItems[${itemIndex}]`);
+            });
+            itemIndex++;
+        });
+    }
+
+    function updateTotal() {
+        const totals = document.querySelectorAll('.item-total');
+        let total = 0;
+        totals.forEach(input => {
+            total += parseFloat(input.value) || 0;
+        });
+        
+        document.getElementById('totalAmount').value = total;
+        document.getElementById('totalAmountDisplay').textContent = total.toLocaleString('vi-VN');
+    }
+
+    // Initialize totals for existing items
+    document.querySelectorAll('.item-quantity, .item-price').forEach(input => {
+        if (input.onchange) {
+            updateItemTotal(input);
+        }
+    });
+</script>
